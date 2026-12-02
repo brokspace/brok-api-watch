@@ -1,21 +1,21 @@
 {
-  "name": "brok-shard-template",
+  "name": "brok-api-watch",
   "version": "0.1.0",
-  "description": "Reports TODO, FIXME and HACK markers found in changed files",
+  "description": "Warns when an API change in a Meta Workspace member (OpenAPI, protobuf, GraphQL, routes) may affect the members that consume it, with citations",
   "authors": ["Brokspace contributors"],
   "license": "MIT OR Apache-2.0",
-  "repository": "https://github.com/brokspace/brok-shard-template",
-  "brok": ">=0.8.0, <1.0.0",
-  "entrypoint": "bin/brok-shard-template",
+  "repository": "https://github.com/brokspace/brok-api-watch",
+  "brok": ">=0.19.0, <1.0.0",
+  "entrypoint": "bin/brok-api-watch",
   "runtime": "native",
   "permissions": {
-    "filesystem": { "read": ["."], "write": [] },
+    "filesystem": { "read": ["."], "write": [".brokspace/reports"] },
     "network": false
   },
   "subscribes_to": ["file:changed"],
-  "publishes_to": ["todo:found"],
+  "publishes_to": ["api:affected"],
   "build": {
     "command": ["cargo", "build", "--release"],
-    "artifact": "target/release/brok-shard-template"
+    "artifact": "target/release/brok-api-watch"
   }
 }

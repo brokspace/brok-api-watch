@@ -1,16 +1,16 @@
 # Issue Tracker
 
-This repository tracks work in **GitHub Issues** on [`brokspace/brok-shard-template`](https://github.com/brokspace/brok-shard-template/issues). Skills that read or write issues (`/triage`, `/to-spec`, `/to-tickets`, `/implement`) use the GitHub CLI.
+This repository tracks work in **GitHub Issues** on [`brokspace/brok-api-watch`](https://github.com/brokspace/brok-api-watch/issues). Skills that read or write issues (`/triage`, `/to-spec`, `/to-tickets`, `/implement`) use the GitHub CLI.
 
 ## Everyday commands
 
 ```sh
-gh issue list --repo brokspace/brok-shard-template --label needs-triage           # the triage queue
-gh issue list --repo brokspace/brok-shard-template --label ready-for-agent        # work an agent can pick up
-gh issue view 42 --repo brokspace/brok-shard-template --comments
-gh issue create --repo brokspace/brok-shard-template --title "..." --body-file spec.md --label enhancement --label needs-triage
-gh issue edit 42 --repo brokspace/brok-shard-template --remove-label needs-triage --add-label ready-for-agent
-gh issue close 42 --repo brokspace/brok-shard-template --reason "not planned" --comment "..."
+gh issue list --repo brokspace/brok-api-watch --label needs-triage           # the triage queue
+gh issue list --repo brokspace/brok-api-watch --label ready-for-agent        # work an agent can pick up
+gh issue view 42 --repo brokspace/brok-api-watch --comments
+gh issue create --repo brokspace/brok-api-watch --title "..." --body-file spec.md --label enhancement --label needs-triage
+gh issue edit 42 --repo brokspace/brok-api-watch --remove-label needs-triage --add-label ready-for-agent
+gh issue close 42 --repo brokspace/brok-api-watch --reason "not planned" --comment "..."
 ```
 
 Label strings come from [triage-labels.md](triage-labels.md).

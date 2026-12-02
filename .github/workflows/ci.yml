@@ -67,16 +67,38 @@ jobs:
         run: |
           set -euo pipefail
           shard="$PWD/shard"
-          name="$(sed -n 's/^name = "\(.*\)"/\1/p' "$shard/Cargo.toml" | head -1)"
-          mkdir ws && cd ws && git init -q && echo '// TODO: from CI' > main.rs
-          brok init --yes
+          name=brok-api-watch
+          mkdir -p meta/api meta/web meta/ws && cd meta
+          cat > api/openapi.yaml <<'YAML'
+          openapi: 3.0.3
+          paths:
+            /users/{id}:
+              get:
+                responses: {"200": {description: ok}}
+            /orders:
+              get:
+                responses: {"200": {description: ok}}
+          YAML
+          echo 'fetch(`/users/${id}`)' > web/users.ts
+          (cd api && git init -q) && (cd web && git init -q)
+          cd ws && git init -q . && brok init --yes
+          brok workspace add ../api && brok workspace add ../web
+          brok workspace relate web consumes_api api
           brok shard install "$shard" --yes
           brok start
           trap 'brok stop' EXIT
-          timeout 30 brok bus tail 'todo:*' > tail.log 2>&1 &
-          for _ in $(seq 1 20); do
+          sleep 3
+          # The shard read the baseline when it started: remove an operation.
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("../api/openapi.yaml")
+          p.write_text(p.read_text().replace("  /users/{id}:\n    get:\n      responses: {\"200\": {description: ok}}\n", ""))
+          PY
+          timeout 40 brok bus tail 'api:*' > tail.log 2>&1 &
+          for _ in $(seq 1 25); do
             sleep 1
-            brok bus emit file:changed '{"changed":["main.rs"],"deleted":[]}'
-            grep -q 'todo:found' tail.log && break
+            brok bus emit file:changed '{"changed":["openapi.yaml"],"deleted":[],"member":"api"}'
+            grep -q 'api:affected' tail.log && break
           done
-          grep 'todo:found' tail.log || { cat .brokspace/logs/"$name".log "${BROKSPACE_HOME:-$HOME/.brokspace}"/workspaces/*/logs/"$name".log 2>/dev/null; exit 1; }
+          grep 'api:affected' tail.log || { cat "${BROKSPACE_HOME:-$HOME/.brokspace}"/workspaces/*/logs/"$name".log 2>/dev/null; exit 1; }
+          grep -q 'web:users.ts:1' .brokspace/reports/api-watch-api.md

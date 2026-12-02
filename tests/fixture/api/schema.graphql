@@ -1,0 +1,13 @@
+type Query {
+  user(id: ID!): User
+  invoices(first: Int): [Invoice!]!
+}
+type User {
+  id: ID!
+  email: String
+  lastLogin: String
+}
+type Invoice {
+  id: ID!
+  total: Int
+}

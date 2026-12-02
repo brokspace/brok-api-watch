@@ -1,25 +1,39 @@
-//! Events this shard publishes.
-//!
-//! Define one struct per topic and bind it with [`Payload`]: the SDK then
-//! checks topics for you in `Event::from_payload` and `Event::decode`.
-//! Every topic you publish must be listed in `shard.json` `publishes_to`.
+//! The event this shard publishes.
 
 use brok_sdk::Payload;
 use serde::{Deserialize, Serialize};
 
-/// A TODO / FIXME / HACK marker found in a changed file.
+use crate::api::Change;
+use crate::consumers::Citation;
+
+/// An API declaration of `provider` changed, and other repositories may rely on it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct TodoFound {
-    /// Workspace relative path (`/` separators).
-    pub path: String,
-    /// 1-based line number.
-    pub line: u32,
-    /// `TODO`, `FIXME` or `HACK`.
-    pub marker: String,
-    /// The note after the marker.
-    pub text: String,
+pub struct ApiAffected {
+    /// The member whose API changed.
+    pub provider: String,
+    /// What changed and where it is used.
+    pub findings: Vec<ApiFinding>,
+    /// The report file, relative to the workspace.
+    pub report: String,
 }
 
-impl Payload for TodoFound {
-    const TOPIC: &'static str = "todo:found";
+/// One changed declaration with the places that may be affected.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ApiFinding {
+    /// File of the provider, relative to it.
+    pub file: String,
+    /// `GET /users/{id}`, `UserService.GetUser`, ...
+    pub symbol: String,
+    pub change: Change,
+    /// Possibly affected places (the first few).
+    pub citations: Vec<Citation>,
+    /// All places found.
+    pub total: usize,
+    /// Set when nothing could be searched, and why.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub not_searched: Option<String>,
+}
+
+impl Payload for ApiAffected {
+    const TOPIC: &'static str = "api:affected";
 }

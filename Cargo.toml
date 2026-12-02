@@ -1,18 +1,22 @@
 [package]
-name = "brok-shard-template"
+name = "brok-api-watch"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-description = "Template for building Brokspace shards: reports TODO/FIXME/HACK markers in changed files"
+description = "Brokspace shard: warns when an API change in one repository may affect a repository that consumes it"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/brokspace/brok-shard-template"
+repository = "https://github.com/brokspace/brok-api-watch"
 readme = "README.md"
-keywords = ["brokspace", "shard", "template"]
+keywords = ["brokspace", "shard", "openapi", "api", "meta-workspace"]
 categories = ["development-tools"]
 
 [dependencies]
 anyhow = "1.0"
-brok-sdk = "0.3"
+brok-sdk = "0.4"
+ignore = "0.4"
+regex = "1.11"
+serde_json = "1.0"
+serde_yaml_ng = "0.10"
 serde = { version = "1.0", features = ["derive"] }
 tokio = { version = "1.47", features = ["macros", "rt-multi-thread", "signal"] }
 tracing = "0.1"
