@@ -6,20 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-### Changed
-
-- The docs and CI find a shard's log where brok 0.19 keeps it (`~/.brokspace/workspaces/<id>/logs/`), and still where older versions did.
-- The README is a verified step-by-step guide with troubleshooting, and CI installs the shard on the latest brok release and waits for its event.
-- A `file:changed` event is processed one file at a time, publishing each file's markers before reading the next, so a large batch no longer keeps every result in memory.
-
-### Fixed
-
-- The scaffold installs on current brok: `shard.json` accepts brok 0.8 up to 1.0 (it required brok below 0.2, so `brok shard new` produced a shard that could not be installed), and uses `brok-sdk` 0.3.
-
-## [0.1.0] - Unreleased
-
 ### Added
 
-- Example shard that subscribes to `file:changed` and publishes `todo:found` for every TODO, FIXME and
-  HACK marker found in changed files.
-- Minimal-permission `shard.json`, CI and release workflows that print the `releases` block for the manifest.
+- First version: warns when an OpenAPI, protobuf, GraphQL or route file of a Meta Workspace member changes in a way that may affect the members that consume it (`consumes_api`), citing the lines. Writes `.brokspace/reports/api-watch-<member>.md` and publishes `api:affected`. Needs brok 0.19, brok-agent 0.6 with `watch_members`, brok-sdk 0.4 ([brok#266](https://github.com/brokspace/brok/issues/266)).
+- A measured false-positive rate on an example (`tests/measure.rs`).

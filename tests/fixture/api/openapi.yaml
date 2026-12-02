@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info: {title: Shop API, version: "1"}
+paths:
+  /users/{id}:
+    get:
+      operationId: getUserById
+      summary: Reads a user
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/User"}
+  /users:
+    post:
+      operationId: createUser
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/NewUser"}
+      responses:
+        "201": {description: created}
+  /orders:
+    get:
+      responses: {"200": {description: the orders}}
+  /orders/{id}:
+    delete:
+      responses: {"204": {description: gone}}
+  /health:
+    get:
+      responses: {"200": {description: ok}}
+components:
+  schemas:
+    User:
+      type: object
+      description: A user
+      properties:
+        id: {type: string}
+        email: {type: string}
+    NewUser:
+      type: object
+      properties:
+        email: {type: string}
