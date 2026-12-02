@@ -68,7 +68,7 @@ jobs:
           set -euo pipefail
           shard="$PWD/shard"
           name=brok-api-watch
-          mkdir -p meta/api meta/web && cd meta
+          mkdir -p meta/api meta/web meta/ws && cd meta
           cat > api/openapi.yaml <<'YAML'
           openapi: 3.0.3
           paths:
@@ -81,8 +81,8 @@ jobs:
           YAML
           echo 'fetch(`/users/${id}`)' > web/users.ts
           (cd api && git init -q) && (cd web && git init -q)
-          git init -q . && brok init --yes
-          brok workspace add api && brok workspace add web
+          cd ws && git init -q . && brok init --yes
+          brok workspace add ../api && brok workspace add ../web
           brok workspace relate web consumes_api api
           brok shard install "$shard" --yes
           brok start
@@ -91,7 +91,7 @@ jobs:
           # The shard read the baseline when it started: remove an operation.
           python3 - <<'PY'
           import pathlib
-          p = pathlib.Path("api/openapi.yaml")
+          p = pathlib.Path("../api/openapi.yaml")
           p.write_text(p.read_text().replace("  /users/{id}:\n    get:\n      responses: {\"200\": {description: ok}}\n", ""))
           PY
           timeout 40 brok bus tail 'api:*' > tail.log 2>&1 &
