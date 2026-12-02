@@ -17,5 +17,12 @@
   "build": {
     "command": ["cargo", "build", "--release"],
     "artifact": "target/release/brok-api-watch"
+  },
+  "releases": {
+    "linux-aarch64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-linux-aarch64", "sha256": "ef42440d52eaad98ba9f44724f6ad2ea73475357c61021cb094b01af04464f5e" },
+    "linux-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-linux-x86_64", "sha256": "55a05ccadc54313bc4c0b99dcb08650dedefa1b2588a5d29fb7439207f45d3ed" },
+    "macos-aarch64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-macos-aarch64", "sha256": "32fb58400e5a4ca01627c598642b1b9fd9042c32400c3d5cd484288313552e5a" },
+    "macos-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-macos-x86_64", "sha256": "9dea87839e9a330e21dd1bc73fb7c2def9ccd68d5e94d0877c8ea158e10d2af8" },
+    "windows-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-windows-x86_64.exe", "sha256": "ea79203d0552b4624be2a8dae77b37a0370efff6e9597b7fa3a0b856bba15fd1" }
   }
 }
