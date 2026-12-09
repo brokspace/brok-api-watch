@@ -1,6 +1,6 @@
 {
   "name": "brok-api-watch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Warns when an API change in a Meta Workspace member (OpenAPI, protobuf, GraphQL, routes) may affect the members that consume it, with citations",
   "authors": ["Brokspace contributors"],
   "license": "MIT OR Apache-2.0",
