@@ -19,10 +19,10 @@
     "artifact": "target/release/brok-api-watch"
   },
   "releases": {
-    "linux-aarch64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-linux-aarch64", "sha256": "ef42440d52eaad98ba9f44724f6ad2ea73475357c61021cb094b01af04464f5e" },
-    "linux-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-linux-x86_64", "sha256": "55a05ccadc54313bc4c0b99dcb08650dedefa1b2588a5d29fb7439207f45d3ed" },
-    "macos-aarch64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-macos-aarch64", "sha256": "32fb58400e5a4ca01627c598642b1b9fd9042c32400c3d5cd484288313552e5a" },
-    "macos-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-macos-x86_64", "sha256": "9dea87839e9a330e21dd1bc73fb7c2def9ccd68d5e94d0877c8ea158e10d2af8" },
-    "windows-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.0/brok-api-watch-windows-x86_64.exe", "sha256": "ea79203d0552b4624be2a8dae77b37a0370efff6e9597b7fa3a0b856bba15fd1" }
+    "linux-aarch64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.1/brok-api-watch-linux-aarch64", "sha256": "e2d0e397b6ba2a2b775410da87ab62a99af5232ba523c95dfa0da9aa40301283" },
+    "linux-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.1/brok-api-watch-linux-x86_64", "sha256": "4081c623f5b0ab66014254a71d86bb9399d613e8753dfda605458659462bb301" },
+    "macos-aarch64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.1/brok-api-watch-macos-aarch64", "sha256": "f21dc7c9f8d0671076ea7a67050e5e03a182dc839c0b508f151f9653088bfc75" },
+    "macos-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.1/brok-api-watch-macos-x86_64", "sha256": "3492fe654db8e0da6ca1b15fd965e8320e7d7dd8ba92a6542c9ffcf6e9c9331b" },
+    "windows-x86_64": { "url": "https://github.com/brokspace/brok-api-watch/releases/download/v0.1.1/brok-api-watch-windows-x86_64.exe", "sha256": "53329e1317b160f57985feaf8030ab6b60dec3b3b6f47a3aae72917fa5b470d7" }
   }
 }
