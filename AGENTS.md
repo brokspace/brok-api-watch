@@ -37,6 +37,7 @@ This shard depends on `brok-sdk` from crates.io. For polyrepo development of Bro
 - Exit promptly on `system:shutdown` and when the inbox closes.
 - Keep logic in pure, unit-tested functions; `main.rs` only wires the bus.
 - Read a file of a member only through `fsutil` (`read_without_links`): a repository can commit a symbolic link to a file outside the member, and a path in an event can name anything.
+- Write the report only through `report::write`: a repository can commit a symbolic link anywhere under `.brokspace/`, so it creates a new file exclusively in a folder that is not a link and renames it.
 - Commit messages and PR titles follow Conventional Commits.
 - No em-dashes in prose.
 
