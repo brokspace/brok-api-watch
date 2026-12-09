@@ -2,6 +2,7 @@
 
 pub mod api;
 pub mod consumers;
+pub mod fsutil;
 pub mod payload;
 pub mod report;
 pub mod watch;
