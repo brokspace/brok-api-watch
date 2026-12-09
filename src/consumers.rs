@@ -11,6 +11,7 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 
 use crate::api::{Kind, Search, Symbol, kind_of, path_hint, path_pattern, route_on_line};
+use crate::fsutil::read_without_links;
 
 /// Files larger than this are skipped.
 const MAX_FILE_BYTES: u64 = 512 * 1024;
@@ -86,8 +87,8 @@ pub fn search(member: &str, root: &Path, symbols: &[Symbol], max: usize) -> Vec<
     }
     let walker = ignore::WalkBuilder::new(root).max_filesize(Some(MAX_FILE_BYTES)).build();
     for entry in walker.filter_map(Result::ok).filter(|e| e.file_type().is_some_and(|t| t.is_file())).take(MAX_FILES) {
-        let Ok(relative) = entry.path().strip_prefix(root) else { continue };
-        let relative = relative.to_string_lossy().replace('\\', "/");
+        let Ok(in_member) = entry.path().strip_prefix(root) else { continue };
+        let relative = in_member.to_string_lossy().replace('\\', "/");
         if SKIPPED.iter().any(|ext| relative.ends_with(&format!(".{ext}"))) {
             continue;
         }
@@ -96,7 +97,8 @@ pub fn search(member: &str, root: &Path, symbols: &[Symbol], max: usize) -> Vec<
         if matches!(kind, Some(Kind::OpenApi | Kind::Proto)) {
             continue;
         }
-        let Ok(bytes) = std::fs::read(entry.path()) else { continue };
+        // The walk follows no link, but a file can be replaced by one after it was listed.
+        let Some(bytes) = read_without_links(root, in_member, MAX_FILE_BYTES) else { continue };
         if bytes.iter().take(8_000).any(|b| *b == 0) {
             continue;
         }
