@@ -6,11 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
 ### Security
 
 - A path in a `file:changed` event was read through symbolic links, so a contract file that a checkout turned into a link to a file outside the member put that file's declarations into the report and the `api:affected` event on the next change. Contract files and the files of consumers are now read only when neither the file nor a folder on the way to it is a link and the path stays inside the member. A contract file that is a link is no longer compared (GHSA-9w6q-r88q-q446).
 - The report was written to `<report>.md.tmp` through any link a repository committed there, which replaced the file the link names with the report text. The report now goes to a new file created exclusively in a folder that is not a link, and is renamed over the report; `.brokspace` and `.brokspace/reports` may not be links (GHSA-q7x7-mcm7-pxj9).
-
 
 ## [0.1.0] - 2026-12-02
 
