@@ -7,6 +7,7 @@ use serde_yaml_ng::Value;
 
 use crate::api::{self, Change, Symbol, kind_of, symbols};
 use crate::consumers;
+use crate::fsutil::read_text_without_links;
 use crate::payload::ApiFinding;
 
 /// API files read in one go, per member, when the shard starts.
@@ -84,7 +85,7 @@ impl Watch {
             .take(MAX_PRIME_FILES)
         {
             let (relative, kind) = entry;
-            if let Ok(text) = std::fs::read_to_string(root.join(&relative)) {
+            if let Some(text) = read_text_without_links(root, &relative, MAX_API_BYTES) {
                 self.baseline.insert((member.to_owned(), relative), symbols(kind, &text));
             }
         }
@@ -103,11 +104,9 @@ impl Watch {
             let after = if is_deleted {
                 BTreeMap::new()
             } else {
-                match std::fs::metadata(root.join(path)) {
-                    Ok(m) if m.len() <= MAX_API_BYTES => {}
-                    _ => continue,
-                }
-                let Ok(text) = std::fs::read_to_string(root.join(path)) else { continue };
+                // A link, a path that leaves the member and a file that cannot be read are skipped, and what was
+                // known of the file is kept, like for a file that is half typed (see below).
+                let Some(text) = read_text_without_links(root, path, MAX_API_BYTES) else { continue };
                 symbols(kind, &text)
             };
             let before = self.baseline.get(&key);

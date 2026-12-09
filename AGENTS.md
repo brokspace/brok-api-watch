@@ -36,6 +36,7 @@ This shard depends on `brok-sdk` from crates.io. For polyrepo development of Bro
 - Request only the capabilities the shard needs in `shard.json`; the user sees them at install time.
 - Exit promptly on `system:shutdown` and when the inbox closes.
 - Keep logic in pure, unit-tested functions; `main.rs` only wires the bus.
+- Read a file of a member only through `fsutil` (`read_without_links`): a repository can commit a symbolic link to a file outside the member, and a path in an event can name anything.
 - Commit messages and PR titles follow Conventional Commits.
 - No em-dashes in prose.
 

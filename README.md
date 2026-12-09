@@ -107,7 +107,8 @@ why the report says "possibly" and cites the line so that you can judge in secon
 Declared in `shard.json` and shown when you install it: it reads the workspace (the members it reads are the ones
 Brokspace lists for it, [permissions are advisory](https://github.com/brokspace/brok/blob/main/docs/adr/0004-advisory-filesystem-and-network-sandbox.md)),
 writes only `.brokspace/reports/`, and has no network. Consumers are read, never written, and `.gitignore`d files
-are not searched.
+are not searched. It follows no symbolic link in a member: a contract file or a folder that is a link is
+skipped, and what was known of the file is kept.
 
 ## Topic
 
