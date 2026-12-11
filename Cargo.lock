@@ -42,9 +42,9 @@ dependencies = [
 
 [[package]]
 name = "brok-sdk"
-version = "0.4.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23cf5ced5c50568fbd9af80895f0383da5f5cab3c6fa548e9e8d9035e49a7775"
+checksum = "e0d5e65fb814362e23406a4abf59f8f872d3635b40fbcc566aaa66fb8cf70561"
 dependencies = [
  "bytes",
  "futures-util",
@@ -437,9 +437,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.154"
+version = "1.0.156"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+checksum = "5ff6772e1658675ee7446b4443a9723add91340a1081c4e31432767c910f7cc3"
 dependencies = [
  "itoa",
  "memchr",
