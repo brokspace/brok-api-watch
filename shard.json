@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "description": "Warns when an API change in a Meta Workspace member (OpenAPI, protobuf, GraphQL, routes) may affect the members that consume it, with citations",
   "authors": ["Brokspace contributors"],
-  "license": "MIT OR Apache-2.0",
+  "license": "MIT",
   "repository": "https://github.com/brokspace/brok-api-watch",
   "brok": ">=0.19.0, <1.0.0",
   "entrypoint": "bin/brok-api-watch",
