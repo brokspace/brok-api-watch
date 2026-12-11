@@ -144,4 +144,4 @@ analyzes, `src/report.rs` writes the report, `src/main.rs` only wires the bus. B
 
 ## License
 
-Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+Licensed under the [MIT license](LICENSE). Releases up to v0.1.1 remain available under `MIT OR Apache-2.0`.
