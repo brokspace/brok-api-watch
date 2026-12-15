@@ -6,12 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-15
+
 ### Changed
 
 - License: now MIT only (a single `LICENSE` file, `license = "MIT"` in the manifests); releases up to v0.1.1 remain available under MIT OR Apache-2.0 ([#15](https://github.com/brokspace/brok-api-watch/issues/15)).
 - The pull request template asks for `Closes #<issue-number>` and for an approved issue (`ready-for-agent`, `ready-for-human`, `help wanted` or `good first issue`) within [SCOPE.md](https://github.com/brokspace/brok/blob/main/SCOPE.md); see [Pull requests start with an issue](https://github.com/brokspace/.github/blob/main/CONTRIBUTING.md#pull-requests-start-with-an-issue).
 - CI: the `Issue first` check (`issue / check`, not required) and its report. A pull request from a fork without a linked, approved issue fails the check, gets the `needs-issue` label and one comment; bots, release automation and maintainers are not checked ([brokspace/.github#41](https://github.com/brokspace/.github/issues/41)).
 - Code owners: `.github/CODEOWNERS` now lists the `@brokspace/maintainers` team next to `@paulowdev`, with explicit rules for the sensitive paths. Advisory only: no ruleset requires code owner review ([brokspace/brok-api-watch#19](https://github.com/brokspace/brok-api-watch/issues/19)).
+- Dependencies: brok-sdk 0.5.0 and serde_json 1.0.156.
+
 ## [0.1.1] - 2026-12-09
 
 ### Security
