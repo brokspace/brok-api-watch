@@ -131,7 +131,7 @@ mod tests {
         assert_eq!(manifest.name, NAME);
         assert_eq!(manifest.version.to_string(), env!("CARGO_PKG_VERSION"));
         let requirement = manifest.brok.as_ref().expect("shard.json declares the brok versions it supports");
-        assert!(requirement.matches(&"0.19.0".parse().unwrap()), "{requirement} excludes the current brok");
+        assert!(requirement.matches(&"0.22.0".parse().unwrap()), "{requirement} excludes the current brok");
         assert!(!manifest.permissions.network);
 
         let published = Topic::new(ApiAffected::TOPIC).unwrap();
