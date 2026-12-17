@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-17
+
+### Added
+
+- Every release binary gets a GitHub artifact attestation (SLSA build provenance, signed keyless through Sigstore, `actions/attest-build-provenance` pinned by SHA). The Shard Hub verifies it for the signature and provenance of the version. Check it with `gh attestation verify <asset> -R brokspace/brok-api-watch` ([#33](https://github.com/brokspace/brok-api-watch/issues/33)).
+- `Hub evidence` workflow (`.github/workflows/hub-evidence.yml`, run by hand on the release tag after the version is published): calls the trusted checker workflow of [brok-shard-check](https://github.com/brokspace/brok-shard-check), which checks the version and records the result on the Hub (Hub Policy Passed).
+
+### Changed
+
+- `shard.json` has a `purpose` that explains the file writes (the `perm.rationale` rule of brok-shard-check `public-registry`), so it now needs brok 0.22 or newer (`brok: ">=0.22.0, <1.0.0"`; brok 0.21 and older refuse a manifest with `purpose`).
+
 ## [0.1.2] - 2026-12-15
 
 ### Changed

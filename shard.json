@@ -1,11 +1,12 @@
 {
   "name": "brok-api-watch",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Warns when an API change in a Meta Workspace member (OpenAPI, protobuf, GraphQL, routes) may affect the members that consume it, with citations",
   "authors": ["Brokspace contributors"],
   "license": "MIT",
   "repository": "https://github.com/brokspace/brok-api-watch",
-  "brok": ">=0.19.0, <1.0.0",
+  "brok": ">=0.22.0, <1.0.0",
+  "purpose": "Reads the workspace to compare API contract files with their previous state and to search the members that consume them. Writes its Markdown reports, and only those, under .brokspace/reports. No network.",
   "entrypoint": "bin/brok-api-watch",
   "runtime": "native",
   "permissions": {
