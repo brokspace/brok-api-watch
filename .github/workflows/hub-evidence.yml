@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: brokspace/brok-shard-check/.github/workflows/hub-evidence.yml@f1878c6dd5fb5fe8ed7b2a0a6cfe68d25a413dec
+    uses: brokspace/brok-shard-check/.github/workflows/hub-evidence.yml@bd8575d325e5fdf9860e1925580bd99219a73318 # v0.2.0
     with:
       namespace: brokspace
       name: brok-api-watch
