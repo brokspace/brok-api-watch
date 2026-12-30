@@ -42,9 +42,9 @@ dependencies = [
 
 [[package]]
 name = "brok-sdk"
-version = "0.10.1"
+version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f817e995d61fdf4b85be5534ea6252a5b931820807df0c42d0e7f43438051105"
+checksum = "4936639619602d02eac9bb934e412b5946610e037eb582ff756395fafc9a9c86"
 dependencies = [
  "bytes",
  "futures-util",
@@ -557,9 +557,9 @@ dependencies = [
 
 [[package]]
 name = "tokio"
-version = "1.55.0"
+version = "1.55.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
+checksum = "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec"
 dependencies = [
  "bytes",
  "libc",
